@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153635">
+  <meta name="description" content="Previsión de pesca con corcho y a fondo desde los seis espigones de la playa de Puçol.">
+  <title>Pesca Puçol · Previsión de espigones</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="forecast-snapshot.js"></script>
+  <script defer src="field-map.js"></script>
+  <script defer src="rig-drawings.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">≈</span> Pesca Puçol</a>
+      <nav aria-label="Secciones">
+        <a href="#prevision">Previsión</a>
+        <a href="#espigones">Espigones</a>
+        <a href="#aparejos">Aparejos</a>
+      </nav>
+      <button id="refresh" class="refresh" type="button" aria-label="Actualizar previsión"><span aria-hidden="true">↻</span><span class="refresh-label">Actualizar</span></button>
+    </div>
+  </header>
+
+  <main class="shell" id="inicio">
+    <section class="intro" aria-labelledby="main-title">
+      <div>
+        <p class="eyebrow"><span class="location-dot" aria-hidden="true"></span> Playa de Puçol · Valencia</p>
+        <h1 id="main-title">Pesca desde el espigón</h1>
+      </div>
+      <p class="connection" id="connection" role="status">Conectando con Open-Meteo…</p>
+    </section>
+
+    <section id="prevision" aria-labelledby="window-heading">
+      <div class="hero">
+        <div class="hero-copy" id="hero" aria-live="polite">
+          <p class="eyebrow">Próxima salida</p>
+          <h2 id="window-heading">Cargando previsión…</h2>
+        </div>
+        <div class="hero-credit">Ortofoto © IGN / PNOA</div>
+      </div>
+      <div id="metrics" class="metrics" hidden></div>
+      <div class="forecast-header">
+        <div><h2>Previsión por días</h2><p>Elige un día para comparar la mejor franja con luz.</p></div>
+        <span class="local-time">Hora local de Puçol</span>
+      </div>
+      <div class="days" id="days" role="group" aria-label="Elegir día de pesca"></div>
+      <details class="hourly" id="hourly" hidden>
+        <summary>Ver previsión por horas y cambiar la franja</summary>
+        <div id="hourly-content"></div>
+      </details>
+    </section>
+
+    <section id="espigones" class="section" aria-labelledby="spots-heading">
+      <div class="section-header"><div><p class="eyebrow">Dónde lanzar</p><h2 id="spots-heading">Los seis espigones</h2></div><p>Toca un espigón o abre su plano de lance.</p></div>
+      <div class="map-grid">
+        <div class="map-card">
+          <div class="map-toolbar" aria-label="Controles del mapa">
+            <button type="button" id="map-detail">Plano de lance</button>
+            <button type="button" id="map-overview">Ver los seis</button>
+            <button type="button" id="map-location">Mi ubicación</button>
+          </div>
+          <div class="map" id="field-map" role="group" aria-label="Ortofoto de la playa de Puçol con los seis espigones">
+            <svg id="map-view" viewBox="0 0 1280 1055" aria-hidden="true">
+              <image href="pucol-detalle.jpg" width="1280" height="1055"></image>
+              <g id="map-paths"></g>
+            </svg>
+            <div class="north" aria-label="Norte hacia arriba">↑<span>N</span></div>
+            <div id="markers"></div>
+            <div id="map-labels" aria-hidden="true"></div>
+            <div class="map-zoom">
+              <button type="button" id="map-zoom-in" aria-label="Acercar mapa">+</button>
+              <button type="button" id="map-zoom-out" aria-label="Alejar mapa">−</button>
+            </div>
+            <small class="map-credit">© IGN / PNOA · CC BY 4.0</small>
+          </div>
+          <div class="map-legend" aria-label="Leyenda del mapa">
+            <span class="legend-stance">Puesto</span><span class="legend-float">Corcho</span>
+            <span class="legend-bottom">Fondo</span><span class="legend-access">Base / acceso</span>
+          </div>
+          <p id="map-status" class="map-status" role="status" hidden></p>
+        </div>
+        <div class="spot-panel">
+          <div id="spot-detail" class="spot-detail" aria-live="polite"></div>
+          <div id="spot-list" class="spot-list" role="group" aria-label="Elegir espigón"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aparejos" class="section" aria-labelledby="gear-heading">
+      <div class="section-header"><div><p class="eyebrow">Qué llevar</p><h2 id="gear-heading">Tus dos cañas</h2></div><p id="gear-subtitle">Montajes para pescar desde el espigón.</p></div>
+      <div id="gear" class="gear-grid"></div>
+    </section>
+
+    <aside class="notice" aria-label="Avisos y acceso">
+      <strong>Antes de salir</strong>
+      <p>Consulta los avisos oficiales, respeta los cierres y mantén el lance fuera de zonas de baño y de cualquier zona ocupada. Si el agua bate sobre las rocas o hay tormenta, no entres en el espigón.</p>
+      <p>Los permisos y horarios locales deben comprobarse en el lugar. Lleva la licencia de pesca marítima de recreo desde tierra.</p>
+      <div class="link-row">
+        <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos" target="_blank" rel="noopener">Avisos AEMET ↗</a>
+        <a href="https://www.pucol.es/es/pagina/telefonos-de-interes" target="_blank" rel="noopener">Ayuntamiento ↗</a>
+        <a href="https://boe.es/diario_boe/txt.php?id=BOE-A-2025-11959" target="_blank" rel="noopener">Normativa de licencia ↗</a>
+      </div>
+    </aside>
+    <footer>
+      <details>
+        <summary>Cómo se calculan las recomendaciones y de dónde salen los datos</summary>
+        <p>El índice compara franjas de dos horas desde tres muestras horarias. Favorece la luz próxima al amanecer o al ocaso, el poco viento y las olas bajas. Excluye franjas con tormenta, datos esenciales incompletos, rachas desde 33 km/h, viento desde 23 km/h, ola desde 0,65 m o ciertas combinaciones de ola y periodo largo. Son filtros conservadores de la app. La puntuación estima condiciones para pescar; la frecuencia de picadas y los avisos oficiales quedan fuera del cálculo.</p>
+        <p>La previsión marina es común a toda la playa y viene de una celda frente a la costa. El orden de espigones estima el resguardo a partir de la dirección del oleaje y la geometría visible en la ortofoto. Los empates dan prioridad al tramo central. El cálculo no mide la ola sobre las rocas, la profundidad, la corriente de cada hueco ni el acceso.</p>
+        <p>Los puestos y flechas se han trazado sobre la ortofoto. Confirma la posición útil desde roca seca y deja libre toda la trayectoria de lance. Las referencias del paseo proceden de <a href="https://www.openstreetmap.org/#map=16/39.607/-0.265" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a> y del <a href="https://www.pucol.es/es/datos/espai-voramar" target="_blank" rel="noopener">Ajuntament de Puçol</a>.</p>
+        <p><a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener">Open-Meteo Marine</a> (Météo-France / Copernicus Marine y modelos disponibles) · <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo Weather</a> (modelos meteorológicos Best Match) · <a href="https://pnoa.ign.es/pnoa-imagen/ortofotos-pnoa-maxima-actualidad" target="_blank" rel="noopener">Ortofoto IGN / PNOA</a> · <a href="https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/46-valencia/2023/20230731-des01-99-46-0083/report_2_9_MEMORIA_PROPUESTA_INCOACI%C3%93N_DL_36_V_PUZOL.pdf#page=7" target="_blank" rel="noopener">Inventario de espigones · MITECO</a>.</p>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>
