@@ -39,7 +39,7 @@
 
   function draw(gear, index) {
     const [main, line] = gear.rig.split(' · ');
-    const info = index === 0 ? [main, 'Cala inicial 0,8–1,5 m'] : [main, line];
+    const info = index === 0 ? [main, gear.calaLabel] : [main, line];
     return '<figure class="rig-figure ' + (index === 0 ? 'rig-float' : 'rig-bottom') + '">' +
       '<svg viewBox="0 0 300 260" role="img" aria-label="' + (index === 0 ?
         'Corcho en superficie, perdigones repartidos y anzuelo con cebo bajo el agua.' :

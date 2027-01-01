@@ -182,15 +182,74 @@
     return { days: allDays, best };
   }
 
-  function setups(window) {
-    const calm = window.wave < 0.35 && window.wind < 13 && window.gust < 22;
-    const cold = finite(window.water) && window.water < 17;
-    return [
+  const species = {
+    general: { name: 'Variado' },
+    sargo: {
+      name: 'Sargo',
+      hour: 'Prueba al amanecer o con luz baja. Si el mar está manejable, busca espuma fina que derive junto a la roca.',
+      rigs: [
+        {
+          bait: 'Trocito de gamba o navaja',
+          hook: 'N.º 6–8 · fuerte, pata corta',
+          calaLabel: '30–50 cm sobre el fondo',
+          depth: 'Sonda en la trayectoria del corcho. Empieza con el cebo 30–50 cm por encima del fondo y sube si roza la piedra.',
+          target: 'Deja pasar el corcho por el borde de la espuma, fuera de la roca, en paralelo al espigón.',
+        },
+        {
+          bait: 'Navaja o gusano americano',
+          hook: 'N.º 4–6 · fuerte, pata corta',
+          target: 'Busca una lengua de arena junto al borde de la roca. Cambia unos metros de dirección si el plomo se engancha.',
+        },
+      ],
+    },
+    dorada: {
+      name: 'Dorada',
+      hour: 'Empieza con luz baja y agua que permita mantener el cebo cerca del fondo. La arena y una presentación estable pesan más que encontrar espuma.',
+      rigs: [
+        {
+          bait: 'Trocito de gamba o navaja',
+          hook: 'N.º 4–6 · fuerte, pata corta',
+          calaLabel: '20–40 cm sobre el fondo',
+          depth: 'Sonda sobre arena y empieza a 20–40 cm del fondo. Si el corcho sale enseguida de la zona o el cebo se levanta mucho, usa la caña de fondo.',
+          target: 'Prueba la cara resguardada sobre arena, cerca del cambio de fondo. Mantén el cebo abajo. La caña de fondo es la primera opción.',
+        },
+        {
+          bait: 'Tita pequeña, navaja o cangrejo pequeño',
+          hook: 'N.º 2–4 · fuerte, tipo chinu',
+          target: 'Lanza hacia un claro de arena junto al cambio con la roca. Si el plomo se queda estable y sale limpio, repite el ángulo.',
+        },
+      ],
+    },
+    lubina: {
+      name: 'Lubina',
+      hour: 'Prioriza el amanecer o el tramo de luz antes del ocaso. Mira si hay peces pequeños o espuma que se desplaza por un borde.',
+      rigs: [
+        {
+          bait: 'Tira fina de sardina o gamba',
+          hook: 'N.º 4–6 · fuerte, pata media',
+          calaLabel: 'Empieza a media agua',
+          depth: 'Sonda primero. Empieza a media agua y baja en pasos si ves actividad más abajo o si el primer pase no da señales.',
+          target: 'Pasa el corcho por la unión entre el agua movida y la lisa, siguiendo la deriva visible desde la roca seca.',
+        },
+        {
+          bait: 'Tira de sardina o de sepia',
+          hook: 'N.º 1–2 · fuerte, pata media',
+          target: 'Prueba el lado de agua más lisa, junto al borde del agua movida, siempre que el plomo se mantenga en su sitio.',
+        },
+      ],
+    },
+  };
+
+  function setups(window, objectives = []) {
+    const calm = !window || (window.wave < 0.35 && window.wind < 13 && window.gust < 22);
+    const cold = finite(window?.water) && window.water < 17;
+    const base = [
       {
         name: 'Caña con corcho',
         bait: calm ? 'Gamba pelada en trocitos' : 'Coreano o trocito de gamba',
         hook: calm ? 'N.º 8–10 · fino, pata corta' : 'N.º 6–8 · pata media',
         rig: calm ? 'Corcho de 3–5 g · plomeado repartido' : 'Corcho de 6–10 g · lastre más agrupado',
+        calaLabel: 'Cala inicial 0,8–1,5 m',
         depth: 'Sonda primero. Empieza con 0,8–1,5 m de cala. Si no hay picadas, baja el cebo hasta dejarlo unos 30–50 cm por encima del fondo, vigilando el roce con la roca.',
         target: 'Deja derivar el corcho en paralelo al borde de roca, por el lado elegido y con la línea a la vista.',
       },
@@ -203,9 +262,13 @@
         target: 'Prueba un lance oblicuo de 20–40 m hacia agua libre, separado de la roca. Recoge si notas enganches y cambia el ángulo.',
       },
     ];
+    return base.map((gear, index) => {
+      const objective = species[objectives[index]] ?? species.general;
+      return { ...gear, ...objective.rigs?.[index], hour: objective.hour };
+    });
   }
 
-  const api = { urls, spots, point, geographic, imagePoint, castingPlan, plan, rankSpots, setups, dateKey, exclusions };
+  const api = { urls, spots, point, geographic, imagePoint, castingPlan, plan, rankSpots, setups, species, dateKey, exclusions };
   if (typeof module !== 'undefined') module.exports = api;
   else globalThis.Pucol = api;
 }());

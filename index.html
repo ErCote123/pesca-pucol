@@ -21,6 +21,7 @@
         <a href="#prevision">Previsión</a>
         <a href="#espigones">Espigones</a>
         <a href="#aparejos">Aparejos</a>
+        <a href="#leer-mar">Guía de lance</a>
       </nav>
       <button id="refresh" class="refresh" type="button" aria-label="Actualizar previsión"><span aria-hidden="true">↻</span><span class="refresh-label">Actualizar</span></button>
     </div>
@@ -93,7 +94,60 @@
 
     <section id="aparejos" class="section" aria-labelledby="gear-heading">
       <div class="section-header"><div><p class="eyebrow">Qué llevar</p><h2 id="gear-heading">Tus dos cañas</h2></div><p id="gear-subtitle">Montajes para pescar desde el espigón.</p></div>
+      <div class="species-toolbar">
+        <label>Objetivo con corcho<select data-fishing-target></select></label>
+        <label>Objetivo a fondo<select data-fishing-target></select></label>
+        <p>La especie cambia el montaje y lo que buscas en el agua. La previsión sigue comparando viento, oleaje y luz para elegir la salida.</p>
+      </div>
       <div id="gear" class="gear-grid"></div>
+    </section>
+
+    <section id="leer-mar" class="section" aria-labelledby="water-heading">
+      <div class="section-header"><div><p class="eyebrow">Al llegar al espigón</p><h2 id="water-heading">Cómo elegir el lance</h2></div><p>Observa desde el paseo cómo entran varias series de olas antes de acercarte.</p></div>
+      <div class="water-grid">
+        <article class="water-card">
+          <a class="water-photo" href="fotos/espuma-pucol.jpg" target="_blank" rel="noopener" aria-label="Ampliar foto del borde de espuma en Puçol">
+            <img src="fotos/espuma-pucol.jpg" alt="Manchas blancas de espuma que se deshacen entre el agua gris y las piedras de Puçol" width="1280" height="853" loading="lazy">
+          </a>
+          <div class="water-copy">
+            <h3>Espuma fina que se desplaza</h3>
+            <p><strong>Mira</strong> dónde la espuma se separa de la roca y entra en agua más lisa. Ese borde te enseña por dónde deriva el corcho.</p>
+            <p><strong>Lanza</strong> al agua del borde y deja que el corcho pase junto a la roca. Para sargo, prueba cerca del fondo. Para lubina, prueba primero a media agua si ves peces pequeños.</p>
+            <small>Puçol · <a href="https://commons.wikimedia.org/wiki/File:Puzol_beach01.jpg">Frnevado</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
+          </div>
+        </article>
+        <article class="water-card">
+          <a class="water-photo" href="fotos/calma-pucol.jpg" target="_blank" rel="noopener" aria-label="Ampliar foto de mar en calma en Puçol">
+            <img src="fotos/calma-pucol.jpg" alt="Superficie con poco oleaje y espigón visible al fondo a la derecha, en la playa de Puçol" width="1280" height="719" loading="lazy">
+          </a>
+          <div class="water-copy">
+            <h3>Calma en la cara resguardada</h3>
+            <p><strong>Mira</strong> si ves un claro de arena junto al espigón. Un cambio de color por sí solo puede ser sombra, alga o profundidad.</p>
+            <p><strong>Lanza</strong> a fondo hacia el claro desde el espigón, con toda la zona libre. Para dorada, prueba ahí primero. Si el plomo aguanta y sale limpio, repite el ángulo.</p>
+            <small>Puçol · <a href="https://commons.wikimedia.org/wiki/File:Playa_de_Puzol_-_Valencia_(7463038000).jpg">Gabriel Villena</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · foto reducida</small>
+          </div>
+        </article>
+        <article class="water-card">
+          <a class="water-photo" href="fotos/golpe-de-mar.jpg" target="_blank" rel="noopener" aria-label="Ampliar foto de las olas rompiendo contra el dique">
+            <img src="fotos/golpe-de-mar.jpg" alt="Golpe de mar que levanta espuma por encima del camino a un dique" width="1280" height="853" loading="lazy">
+          </a>
+          <div class="water-copy">
+            <h3>Olas que alcanzan el puesto</h3>
+            <p><strong>Mira</strong> si las series levantan agua sobre el espigón o mojan el camino por el que tendrías que volver.</p>
+            <p><strong>Quédate fuera.</strong> Si el agua rebasa la roca o hay un aviso de fuerte oleaje, descarta el espigón. El puesto del mapa sirve para orientarte cuando el acceso está seco y firme.</p>
+            <small>Malta · <a href="https://commons.wikimedia.org/wiki/File:Waves_crushing.jpg">Silviomerci1971</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · foto reducida</small>
+          </div>
+        </article>
+      </div>
+      <div class="water-practice">
+        <h3>Comprueba el primer lance</h3>
+        <p>Con el <strong>corcho</strong>, sigue la espuma varios segundos. Si la corriente lleva el aparejo a las piedras o lo arrastra demasiado deprisa, cambia a un borde con menos deriva. Con la <strong>caña de fondo</strong>, empieza a distancia media. Si el plomo rueda o engancha, cambia el ángulo hacia agua más quieta o un claro de arena.</p>
+        <p>En agua <strong>ligeramente turbia</strong>, guíate por el movimiento de la espuma y por dónde se sostiene el aparejo. Si la espuma sale mar adentro como una cinta rápida, busca una deriva más suave. La ola puede romper lejos del puesto y dejar una costura aprovechable. También puedes pescar con el agua lisa.</p>
+      </div>
+      <details class="guide-sources">
+        <summary>Fuentes de la guía</summary>
+        <p><a href="https://www.fao.org/4/x0170f/x0170f79.pdf#page=3">Sargo común · FAO</a> · <a href="https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_giltheadseabr.htm">Dorada · FAO</a> · <a href="https://www.mapa.gob.es/dam/mapa/contenido/pesca/temas--nuevo/mercados-y-economia-pesquera/6.informes/especies/informelubina2017.pdf#page=3">Lubina · MAPA</a> · <a href="https://interior.gencat.cat/es/arees_dactuacio/proteccio_civil/consells_autoproteccio_emergencia/riscos_naturals/Fort-onatge/index.html">Fuerte oleaje · Protección Civil</a></p>
+      </details>
     </section>
 
     <aside class="notice" aria-label="Avisos y acceso">

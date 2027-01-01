@@ -1,5 +1,5 @@
 (() => {
-  const { urls, spots, geographic, castingPlan, plan, rankSpots, setups, dateKey } = Pucol;
+  const { urls, spots, geographic, castingPlan, plan, rankSpots, setups, species, dateKey } = Pucol;
   const $ = (id) => document.getElementById(id);
   const timezone = 'Europe/Madrid';
   const hourFormat = new Intl.DateTimeFormat('es-ES', { timeZone: timezone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -17,6 +17,7 @@
     ? ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(direction / 45) % 8] : '—';
   const scoreClass = (score) => score >= 72 ? '' : 'moderate';
   const cacheKey = 'pesca-pucol-forecast-v1';
+  const targetsKey = 'pesca-pucol-targets-v1';
   const cacheAge = 6 * 60 * 60 * 1000;
   let forecast;
   let dayKey;
@@ -26,6 +27,7 @@
   let manualSide;
   let source;
   let forecastBundle;
+  const selectors = Array.from(document.querySelectorAll('[data-fishing-target]'));
 
   function render(focusMap = false) {
     const active = document.activeElement;
@@ -142,13 +144,13 @@
 
   function renderGear(day, window) {
     $('gear-subtitle').textContent = window ? capitalize(shortDay.format(dayDate(day.key))) + ' · ' + range(window) :
-      'Montajes para pescar desde el espigón.';
-    $('gear').innerHTML = window ? setups(window).map((gear, index) =>
+      'Montajes de referencia para mar manejable.';
+    $('gear').innerHTML = setups(window, selectors.map((select) => select.value)).map((gear, index) =>
       '<article class="gear-card"><p class="eyebrow">' + (index === 0 ? 'Deriva cerca de la roca' : 'Lance hacia agua libre') +
       '</p><h3>' + gear.name + '</h3>' + PucolRigs.draw(gear, index) + '<dl><dt>Cebo</dt><dd>' + gear.bait + '</dd><dt>Anzuelo</dt><dd>' +
       gear.hook + '</dd><dt>Montaje</dt><dd>' + gear.rig + '</dd><dt>' + (index === 0 ? 'Cala' : 'Al fondo') +
-      '</dt><dd>' + gear.depth + '</dd><dt>Zona de lance</dt><dd>' + gear.target + '</dd></dl></article>').join('') :
-      '<p class="empty">Los cebos y montajes se ajustan al mar y al viento de la franja elegida.</p>';
+      '</dt><dd>' + gear.depth + '</dd><dt>Zona de lance</dt><dd>' + gear.target + '</dd>' +
+      (gear.hour ? '<dt>Cuándo probar</dt><dd>' + gear.hour + '</dd>' : '') + '</dl></article>').join('');
   }
 
   function display(bundle, mode) {
@@ -216,6 +218,18 @@
   }
 
   $('refresh').addEventListener('click', refresh);
+  let savedTargets;
+  try { savedTargets = JSON.parse(localStorage.getItem(targetsKey)); } catch {}
+  selectors.forEach((select, index) => {
+    select.innerHTML = Object.entries(species).map(([key, target]) =>
+      '<option value="' + key + '">' + target.name + '</option>').join('');
+    if (Object.hasOwn(species, savedTargets?.[index])) select.value = savedTargets[index];
+    select.addEventListener('change', () => {
+      try { localStorage.setItem(targetsKey, JSON.stringify(selectors.map((item) => item.value))); } catch {}
+      const day = forecast?.days.find((item) => item.key === dayKey);
+      renderGear(day, day?.windows.find((entry) => entry.start === startTime) ?? day?.best);
+    });
+  });
   document.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-day], button[data-start], button[data-spot], button[data-side]');
     if (!button) return;
